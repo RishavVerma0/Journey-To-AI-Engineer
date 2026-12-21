@@ -42,6 +42,14 @@ datasets/
 chroma_db/
 Dataaset
 
+#images
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webp
+*.svg
+
 
 # Model files
 *.h5
