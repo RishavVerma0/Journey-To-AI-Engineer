@@ -51,3 +51,15 @@
 # 1 <= s.length <= 16
 # 1 <= k <= 16
 # s consists only of lowercase English letters.
+
+from typing import Counter
+
+
+class Solution:
+    def minDeletion(self, s: str, k: int) -> int:
+        height, row, ans = Counter(), Counter(), 0
+        for c in s:
+            row[height[c]] += 1  # this copy lands on top of its letter's column
+            ans += row[height[c]] > k  # the row already has k copies: this one is deleted
+            height[c] += 1
+        return ans
